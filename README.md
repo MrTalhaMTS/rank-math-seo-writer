@@ -3,6 +3,10 @@
 Write articles optimized for **Rank Math** — one at a time or in bulk, with speed and accuracy —
 using [WriterGPT](https://writer-gpt.com/?ref=claude-plugin)'s Rank Math mode.
 
+> **Who writes the articles:** this plugin sends your keywords and settings to WriterGPT, and the
+> articles are written by **WriterGPT's own AI model, run by WriterGPT (writer-gpt.com)** — not by
+> Claude. Claude collects your brief, confirms credit use, and shows you the results.
+
 ## What it does
 - Uses WriterGPT's Rank Math mode, built around Rank Math's on-page checks
 - Generates one article or a whole keyword list at once
