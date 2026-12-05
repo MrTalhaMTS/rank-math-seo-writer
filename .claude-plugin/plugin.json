@@ -1,8 +1,8 @@
 {
   "name": "rank-math-seo-writer",
-  "displayName": "Rank Math SEO Writer",
-  "description": "Write articles optimized for Rank Math, one or many at once. Articles are written by WriterGPT's AI model, run by WriterGPT (writer-gpt.com), not by Claude. Requires a paid WriterGPT plan.",
-  "version": "1.0.1",
+  "displayName": "Rank Math SEO Writer by MrTalhaMTS (Unofficial)",
+  "description": "Unofficial plugin by MrTalhaMTS, not affiliated with Rank Math. Write articles optimized for Rank Math, one or many at once. Articles are written by WriterGPT's AI model, run by WriterGPT (writer-gpt.com), not by Claude. Requires a paid WriterGPT plan.",
+  "version": "1.0.3",
   "author": {
     "name": "MrTalhaMTS"
   },
