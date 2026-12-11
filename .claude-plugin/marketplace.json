@@ -4,14 +4,14 @@
     "name": "MrTalhaMTS"
   },
   "metadata": {
-    "description": "Rank Math SEO Writer by MrTalhaMTS"
+    "description": "Rank Math SEO Writer by MrTalhaMTS (Unofficial)"
   },
   "plugins": [
     {
       "name": "rank-math-seo-writer",
       "source": "./",
-      "description": "Write articles optimized for Rank Math, one or many at once. Articles are written by WriterGPT's AI model, run by WriterGPT (writer-gpt.com), not by Claude. Requires a paid WriterGPT plan.",
-      "version": "1.0.1"
+      "description": "Claude writes articles structured around Rank Math's on-page SEO checks. Instructions only: no connector, no sign-in, nothing sent to any service.",
+      "version": "1.1.0"
     }
   ]
 }

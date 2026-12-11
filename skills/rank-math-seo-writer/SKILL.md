@@ -3,64 +3,94 @@ name: rank-math-seo-writer
 description: >
   This skill should be used when the user asks to "write a Rank Math optimized article",
   "write an article for Rank Math", "get a green Rank Math score", "Rank Math SEO article",
-  "bulk Rank Math articles", or gives one or more focus keywords and wants articles that pass
-  Rank Math's SEO checks. Uses WriterGPT's Rank Math mode through the bundled WriterGPT connector.
+  or gives one or more focus keywords and wants articles that follow Rank Math's on-page SEO
+  checks, or wants an existing draft checked against them.
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
 ---
 
 # Rank Math SEO Writer
 
-Write articles that follow Rank Math's on-page SEO checks, one at a time or in bulk, using
-WriterGPT's Rank Math mode. WriterGPT (https://writer-gpt.com/?ref=claude-plugin) is a paid
-service; pricing: https://writer-gpt.com/pricing?ref=claude-plugin.
+Write articles that follow Rank Math's on-page SEO checks. You write the article yourself, in
+this conversation. This skill uses no connector, no sign-in and no outside service, and it sends
+nothing anywhere. It is unofficial and not affiliated with Rank Math.
 
-Tell the user once, before the first generation, that the articles are written by WriterGPT's
-AI model, run by WriterGPT (writer-gpt.com), not by Claude.
+## Step 1 - Collect the brief
 
-## Step 1 — Check the connection and plan
+For each article you need the **focus keyword** (required). Ask once, in one message, only for
+what the user has not said: target word count (default 1,500), audience, tone, language, and
+country or region. If the user gives a list of keywords, deduplicate it, show the numbered list,
+and write the articles one at a time in that order.
 
-1. If the WriterGPT tools are not available, say in one or two lines that this plugin runs on
-   WriterGPT, that the user can connect it from Claude's connector settings, and link the home URL.
-   Stop there.
-2. Call `get_usage` and `get_mcp_credits`. If a tool says a paid plan is required, say so plainly,
-   link the pricing URL, and stop. Never retry around a plan error.
+If a web search tool is available, look at what currently ranks for the keyword to judge intent
+and depth. Never copy wording from those pages, and never invent a source or a URL.
 
-## Step 2 — Find the Rank Math mode
+## Step 2 - Plan before writing
 
-Call `list_gpt_modes` and pick the mode whose label or description is Rank Math. Use only the
-returned id as `seo_mode`; never invent one. If no Rank Math mode is listed, tell the user and
-offer the closest returned mode instead. Use `get_mode_checklist` to show what the mode checks
-when the user asks.
+1. Decide the search intent (informational, commercial, transactional, navigational) and the
+   reader's main question.
+2. Draft the outline: one H1, H2s for the main sections, H3s under them, and a FAQ section.
+3. Fix the four Rank Math fields first, because the article has to match them:
+   - **Focus keyword**: exactly as the user gave it.
+   - **SEO title**: 60 characters or fewer, focus keyword near the start, one number, one power
+     word, and a positive or negative sentiment word where it reads naturally.
+   - **Permalink slug**: lowercase, hyphenated, contains the focus keyword, 75 characters or fewer.
+   - **Meta description**: 160 characters or fewer, contains the focus keyword, says what the
+     reader gets.
 
-## Step 3 — Collect the brief
+## Step 3 - Write the article
 
-For each article: focus keyword (required), plus optional word count, tone, audience, language,
-and a saved template (`list_seo_templates` / `get_seo_template`). For bulk jobs accept a pasted
-list, a CSV/spreadsheet, or one keyword per line; deduplicate and show the final numbered list.
+Follow these checks while writing, without making the text read like a checklist.
 
-## Step 4 — Confirm before spending credits
+**Basic SEO**
+- Focus keyword in the SEO title, the meta description and the slug.
+- Focus keyword in the first 10% of the content, ideally the first paragraph.
+- Focus keyword appears in the body at a natural density of about 1% (roughly 1 to 1.5%). Use
+  close variants and related terms as well. Never stuff.
+- Content length matches the brief. Rank Math scores longer content higher, with full marks at
+  2,500 words or more. Do not pad to reach a number.
 
-Generation uses the user's WriterGPT word quota and mode packs use MCP article credits. Before
-calling `get_mode_prompt` or `generate_articles`, state in one message: number of articles, the
-Rank Math mode, approximate total words, and remaining usage from Step 1. Wait for a clear "yes".
+**Additional**
+- Focus keyword in at least one H2 or H3.
+- A place for at least one image whose alt text contains the focus keyword. Write it as
+  `[image: what to show | alt text]`. Do not invent image URLs.
+- Internal links: mark 2 to 4 places as `[internal link: suggested page topic | anchor text]`.
+- External links: cite real, authoritative sources only when you are sure they exist. Otherwise
+  write `[external link: type of source to cite]`. At least one should be a followed link.
 
-## Step 5 — Run and deliver
+**Content readability**
+- A table of contents after the introduction, listing the H2s.
+- Short paragraphs: none longer than about 120 words.
+- Use lists, tables or step-by-step blocks where they help the reader.
 
-- Call `generate_articles` with the confirmed keywords, mode and settings; track it with `get_job`
-  and report status briefly.
-- Fetch results with `get_article` (or `list_articles`) and present a table: keyword, title,
-  word count, link to the article in WriterGPT.
-- For each article, list the Rank Math fields to paste: focus keyword, SEO title, slug and
-  meta description.
-- Offer to save the articles as Markdown/HTML files.
+**Quality**
+- Answer the reader's question in the first paragraph.
+- Facts must be true. Do not invent statistics, quotes, studies, prices or product features. If
+  a claim needs checking, mark it `[verify]`.
+- End with a FAQ of 4 to 6 real questions with direct answers.
 
-## What Rank Math checks
+## Step 4 - Deliver
 
-The mode targets focus keyword in the SEO title (near the start), meta description, URL, first 10% of content and subheadings; keyword density; content length; a number in the title; power and sentiment words; table of contents; short paragraphs; image alt text with the keyword; internal and external links. Do not claim a specific Rank Math score unless a tool
-returns one — the final score is shown inside WordPress.
+Return, in this order:
+
+1. **Rank Math fields**: a table with focus keyword, SEO title (with character count), slug, and
+   meta description (with character count).
+2. **The article** in Markdown, starting from the H1.
+3. **Check results**: a short list of the checks above that you verified against the text you
+   wrote. Everything listed must be true. If a check fails, fix the text before sending.
+4. **Finish in WordPress**: what only the user can do, namely add real images and alt text,
+   replace the link placeholders, and read the final score in Rank Math.
+
+Offer to save the article as a Markdown or HTML file. For a keyword list, deliver each article
+this way before starting the next.
+
+## Checking an existing draft
+
+When the user shares a draft and a focus keyword, run the same checks, report each as pass or
+fail with the reason, then offer a corrected version that changes as little as possible.
 
 ## Limits
 
-This connector does not publish to WordPress; `list_wordpress_sites` only shows connected sites.
-Publishing happens inside writer-gpt.com.
+- The final Rank Math score is calculated inside WordPress. Never claim or promise a specific
+  score or a ranking.
+- This skill does not publish to WordPress and does not connect to any account.

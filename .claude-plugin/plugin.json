@@ -1,8 +1,8 @@
 {
   "name": "rank-math-seo-writer",
   "displayName": "Rank Math SEO Writer by MrTalhaMTS (Unofficial)",
-  "description": "Unofficial plugin by MrTalhaMTS, not affiliated with Rank Math. Write articles optimized for Rank Math, one or many at once. Articles are written by WriterGPT's AI model, run by WriterGPT (writer-gpt.com), not by Claude. Requires a paid WriterGPT plan.",
-  "version": "1.0.3",
+  "description": "Unofficial plugin by MrTalhaMTS, not affiliated with Rank Math. Claude writes articles structured around Rank Math's on-page SEO checks and gives you the focus keyword, SEO title, slug and meta description to paste in. Instructions only: no connector, no sign-in, nothing sent to any service.",
+  "version": "1.1.0",
   "author": {
     "name": "MrTalhaMTS"
   },
@@ -14,8 +14,7 @@
     "rank-math",
     "wordpress",
     "article",
-    "bulk-articles",
-    "writergpt"
+    "content-writing"
   ],
-  "privacyPolicyUrl": "https://writer-gpt.com/privacy-policy"
+  "privacyPolicyUrl": "https://github.com/MrTalhaMTS/rank-math-seo-writer/blob/main/PRIVACY.md"
 }
